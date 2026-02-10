@@ -1,0 +1,434 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    overflow: hidden;
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px; /* Base font size */
+}
+
+#bg-gif {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('star.gif') center/cover;
+    z-index: -1;
+}
+
+/* Overlay Styling */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px); /* Add blur effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#overlay .hidden {
+    display: none;
+}
+
+#overlay > div {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    font-size: 1em;
+    text-align: center;
+}
+
+#pre-test-box {
+    width: 300px;
+    margin: auto;
+}
+
+#pre-test {
+    font-size: 2em; /* Adjusted font size */
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#start-btn {
+    font-size: 1.25em; /* Adjusted font size */
+    padding: 15px 30px;
+    background: #8BD914;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+#start-btn:hover {
+    background: #061CBF;
+}
+
+#close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2em;
+}
+
+/* Instructions Box */
+#instructions-box {
+    width: 400px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+#instructions-box h2 {
+    font-size: 1.75em; /* Adjusted font size */
+    margin-bottom: 20px;
+}
+
+#instructions-box p {
+    font-size: 1.125em; /* Adjusted font size */
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+#instructions-timer-container {
+    position: relative;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+}
+
+#instructions-timer {
+    font-size: 1.5em; /* Adjusted font size for countdown number */
+    color: #333;
+    margin-bottom: 10px; /* Space above the countdown bar */
+    display: block;
+}
+
+#instructions-timer-progress {
+    height: 30px;
+    background: lightgray;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#instructions-timer-progress::before {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #8BD914;
+    border-radius: 15px;
+    animation: countdown 30s linear;
+}
+
+@keyframes countdown {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+/* Quiz Box */
+.app {
+
+    background: #fff;
+    width: 90%;
+    max-width: 650px;
+    margin: 50px auto; /* Adjusted margin for better spacing */
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    border: 5px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.quiz-header {
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.quiz-header h1 {
+    font-size: 2em; /* Adjusted font size */
+    margin: 0;
+}
+
+.timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    visibility: hidden;
+    size: -0%;
+}
+
+#timer-circle {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: conic-gradient(#8BD914 30%, lightgray 30%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#timer-circle span {
+    font-size: 1.125em; /* Adjusted font size */
+    font-weight: bold;
+    color: #333;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+.quiz h2 {
+    font-size: 1.5em; /* Adjusted font size */
+    color: black;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Answer Buttons */
+.btn {
+    background: #fff;
+    color: #222;
+    font-weight: 500;
+    width: 100%;
+    border: 2px solid #222;
+    padding: 15px;
+    margin: 10px 0;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1em; /* Adjusted font size */
+    position: relative;
+}
+
+.btn:hover:not([disabled]) {
+    background: #C0D4E5; /* Changed hover color to grey */
+    color: #222;
+    cursor: pointer; /* Ensure cursor changes on hover */
+}
+
+.btn:disabled {
+    cursor: no-drop;
+    pointer-events: none; /* Disable pointer events */
+}
+
+.btn.correct {
+    background: #9aeabc;
+    border-color: #8BD914;
+    box-shadow: 0 0 10px #8BD914;
+}
+
+.btn.incorrect {
+    background: #ff9393;
+    border-color: red;
+    box-shadow: 0 0 10px red;
+}
+
+/* Next Button */
+#next-btn {
+    background: #001e4d;
+    color: #fff;
+    font-weight: 500;
+    width: 150px;
+    border: 0;
+    padding: 10px;
+    margin: 30px auto 0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+    font-size: 1.125em; /* Adjusted font size */
+}
+
+/* Quiz Box Glow Effects */
+.app.glow-green {
+    border-color: #8BD914;
+    box-shadow: 0 50px #8BD914;
+}
+
+.app.glow-red {
+    border-color: red;
+    box-shadow: 0 0 50px red;
+}
+
+/* Score Container */
+#score-container {
+    background: white;
+    width: 450px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+#time-left-box {
+    /*margin-bottom: 30px; Increased space below the circle */
+    visibility: hidden;
+}
+
+#time-left {
+    font-size: 1.5em; /* Adjusted font size */
+    color: #333;
+    margin-bottom: 20px; /* Space below the "Time Left" text */
+}
+
+#time-circle {
+    /* position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 10px; */
+}
+
+.circle-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#f0f0f0 0%, #f0f0f0 100%);
+}
+
+.circle-progress {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#8BD914 0%, #f0f0f0 0%);
+    transition: background 1s;
+}
+
+.circle-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.75em; /* Adjusted font size */
+    font-weight: bold;
+    color: #333;
+}
+
+#final-score {
+    font-size: 1.75em; /* Adjusted font size */
+    margin-bottom: 20px;
+}
+
+#score-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.score-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    font-size: 1em; /* Adjusted font size */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    animation: fade-in 1s ease-in-out;
+}
+
+.score-indicator.correct {
+    background: #19B419;
+}
+
+.score-indicator.wrong {
+    background: #ED2A2A;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#score-rating {
+    font-size: 1.5em; /* Adjusted font size */
+    color: #555;
+    margin-top: 10px;
+}
+
+#go-home-btn {
+    background: #001e4d;
+    color: #fff;
+    font-weight: 500;
+    width: 180px;
+    border: 0;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.125em; /* Adjusted font size */
+    margin-top: 20px;
+}
+
+#skip-btn {
+    display: block;
+    margin: 20px auto 0; /* Adjust the margin as needed */
+    padding: 10px 20px;
+    font-size: 1.125em; /* Adjust the font size */
+    color: white;
+    background-color: #007BFF; /* Button background color */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#skip-btn:hover {
+    background-color: #0056b3; /* Button background color on hover */
+}
+
+/* Fade-in and Fade-out Effects */
+.quiz {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out; /* Reduced transition time */
+}
+
+.quiz.active {
+    opacity: 1;
+}

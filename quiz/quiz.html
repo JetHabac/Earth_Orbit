@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg-gif"></div>
+
+    <!-- Overlay Container -->
+    <div id="overlay">
+        <!-- Pre-test Box -->
+        <div id="pre-test-box">
+            <h1 id="pre-test">Pre-test</h1>
+            <button id="start-btn">Start</button>
+        </div>
+
+        <!-- Instructions Box -->
+        <div id="instructions-box" class="hidden">
+            <h2> Let’s see what you already know!</h2>
+            <!-- <p>- You have 60 seconds to answer all questions.</p> -->
+            <p>This pre-test will help assess your understanding of how Earth’s position in its orbit affects the height of the Sun in the sky. Answer the following questions to test your knowledge before we dive into the lesson!</p>
+            <p>(Choose the correct answer for each question.)</p>
+            <!-- <p>- If time runs out, the quiz will end automatically.</p> -->
+            <div id="instructions-timer-container">
+                <!-- <div id="instructions-timer">30</div> Countdown number -->
+                <!-- <div id="instructions-timer-progress"></div> -->
+                <button id="skip-btn">Start</button>
+            </div>
+        </div>
+
+        <!-- Quiz Box -->
+        <div class="app hidden" id="quiz-container">
+            <div class="quiz-header">
+                <h1>Pre-test</h1>
+                <div class="timer-box">
+                    <div id="timer-circle">
+                        <span id="timer">60s</span>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="quiz">
+                <h2 id="question">Question goes here</h2>
+                <div id="answer-buttons"></div>
+                <button id="next-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Score Display -->
+        <div id="score-container" class="hidden">
+            <div id="time-left-box">
+                <div id="time-left">Time Left</div>
+                <div id="time-circle">
+                    <div class="circle-background"></div>
+                    <div class="circle-progress" id="time-progress"></div>
+                    <div class="circle-text" id="time-text">0</div>
+                </div>
+            </div>
+            <h2 id="final-score"></h2>
+            <div id="score-indicators"></div>
+            <p id="score-rating"></p>
+            <button id="go-home-btn">Retry</button>
+        </div>
+
+        <!-- Close Button -->
+        <button id="close-btn">Close</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

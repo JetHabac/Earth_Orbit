@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Test | Earth's Orbit</title>
+    <link rel="stylesheet" href="../post-test/style.css">
+</head>
+<body>
+    <div id="bg-gif"></div>
+
+    <!-- Overlay Container -->
+    <div id="overlay">
+        <!-- Start Screen -->
+        <div id="pre-test-box">
+            <h1 id="pre-test">Post-Test</h1>
+            <p class="subtitle">Now that you’ve completed the lesson, let’s see how much you’ve learned</p>
+            <button id="start-btn">Begin</button>
+        </div>
+
+        <!-- Instructions Box -->
+        <div id="instructions-box" class="hidden">
+            <h2>Post-Test Instructions</h2>
+            <br>
+            <!-- <p>- You have 60 seconds to answer all questions</p> -->
+            <p>- Correct answers will be shown if you're wrong</p>
+            <br>
+            <p>- Try to recall what you learned</p>
+            <div id="instructions-timer-container">
+                <!-- <div id="instructions-timer">30</div>
+                <div id="instructions-timer-progress"></div> -->
+                <button id="skip-btn">Start</button>
+            </div>
+        </div>
+
+        <!-- Quiz Box -->
+        <div class="app hidden" id="quiz-container">
+            <div class="quiz-header">
+                <h1>Post-Test</h1>
+                <div class="timer-box">
+                    <div id="timer-circle">
+                        <span id="timer"></span>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="quiz">
+                <h2 id="question">Question goes here</h2>
+                <div id="answer-buttons"></div>
+            </div>
+        </div>
+
+        <!-- Score Display -->
+        <div id="score-container" class="hidden">
+            <!-- <div id="time-left-box">
+                <div id="time-left">Time Left</div>
+                <div id="time-circle">
+                    <div class="circle-text" id="time-text">0</div>
+                </div>
+            </div> -->
+            <h2 id="final-score"></h2>
+            <div id="score-indicators"></div>
+            <p id="score-rating"></p>
+            <button id="go-home-btn">Retry</button>
+        </div>
+
+        <!-- Close Button -->
+        <button id="close-btn">✕</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

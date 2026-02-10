@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Wonders of the Sky</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<style>
+.dropdown-container {
+    max-width: 1255px;
+    margin: 0 auto;
+}
+
+.dropdown-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #00008B;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.dropdown-btn:hover {
+    background-color: #00008B;
+}
+
+.dropdown-arrow {
+    font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.dropdown-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+    background: transparent;
+    border-radius: 0 0 8px 8px;
+}
+
+.dropdown-content.active {
+    max-height: 1000px;
+    padding: 15px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.image-item {
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background: transparent;
+}
+
+.image-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.image-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.image-desc {
+    font-size: 16px;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dropdown-btn {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+/* Seasons Image Consistency */
+.package-item {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.package-item .overflow-hidden {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px; /* Adjust this value as needed */
+}
+
+.package-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.package-item .text-center {
+    flex-shrink: 0;
+}
+
+/* Fun Facts Popup Styles */
+.fun-facts-btn {
+    background-color: #FFD700;
+    color: #000;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.fun-facts-btn:hover {
+    background-color: #FFC000;
+    transform: scale(1.05);
+}
+
+.fun-facts-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #00008B;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.fun-facts-popup h3 {
+    color: #FFD700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.fun-facts-popup ul {
+    padding-left: 20px;
+}
+
+.fun-facts-popup li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 999;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+    z-index: 10001; /* Higher than popup */
+    padding: 5px 10px;
+}
+
+.close-popup:hover {
+    color: #FFD700;
+}
+
+.important {
+    font-size: 1.3rem;  /* Makes text 20% larger than normal */
+    line-height: 1.6;   /* Adds more space between lines for better readability */
+    margin-bottom: 1rem; /* Adds space below paragraphs */
+}
+
+</style>
+<script>
+    // Add this JavaScript to handle nav item activation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all nav links
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        // Add click event to each nav link
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // If it's not the home link, scroll to section
+                if(this.id !== 'nav-home') {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+        
+        // Highlight nav item based on scroll position
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY;
+            
+            // Check each section
+            document.querySelectorAll('section[id], div[id]').forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                
+                if(scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    const id = section.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if(link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    });
+
+    function toggleDropdown() {
+        const content = document.getElementById("dropdownContent");
+        const arrow = document.getElementById("arrow");
+        
+        content.classList.toggle("active");
+        
+        if (content.classList.contains("active")) {
+            arrow.textContent = "▲";
+        } else {
+            arrow.textContent = "▼";
+        }
+    }
+
+// Fun Facts Popup Function
+function toggleFunFacts() {
+    console.log("Function called"); // Debugging
+    const popup = document.getElementById("funFactsPopup");
+    const overlay = document.getElementById("overlay");
+    
+    if (!popup || !overlay) {
+        console.error("Popup elements not found!");
+        return;
+    }
+    
+    if (popup.style.display === "block") {
+        popup.style.display = "none";
+        overlay.style.display = "none";
+    } else {
+        popup.style.display = "block";
+        overlay.style.display = "block";
+    }
+}
+
+// Close popup when clicking X button or overlay
+document.addEventListener('click', function(event) {
+    const popup = document.getElementById("funFactsPopup");
+    const overlay = document.getElementById("overlay");
+    
+    if (event.target.classList.contains('close-popup') || 
+        event.target === overlay) {
+        toggleFunFacts();
+    }
+});
+
+// Close with Escape key
+document.addEventListener('keydown', function(event) {
+    const popup = document.getElementById("funFactsPopup");
+    if (event.key === "Escape" && popup.style.display === "block") {
+        toggleFunFacts();
+    }
+});
+</script>
+
+<body>
+
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+            <a href="" class="navbar-brand p-0">
+                <h1 class="text-primary m-0"><i class="bi bi-globe me-3"></i>Wonders of the Sky</h1>
+                <!-- <img src="img/logo.png" alt="Logo"> -->
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <li class="nav-item">
+                        <a href="#home-content" id="nav-home" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="#about" id="nav-about" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="#seasons" id="nav-services" class="nav-link">Seasons</a></li>
+                        <li class="nav-item"><a href="#summary" id="nav-services" class="nav-link">Summary</a></li>
+                        <a href="about.html" id="nav-home" class="nav-link">Games</a></li>
+                        <a href="Assesment.html" id="nav-home" class="nav-link">Assesment</a></li>
+                        <a href="researchers.html" id="nav-home" class="nav-link">Researchers</a></li>
+                    </li>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+<div id="home-content" class="content-section active container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Welcome to the Wonders of the Sky</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">Explore, Learn, and Be Amazed!🌍☀️ <br>
+                    Join us on an exciting journey to explore how the Earth's orbit affects the Sun's height in the sky and the changing seasons!</p>
+                <div class="position-relative w-75 mx-auto animated slideInDown">
+                    <button class="fun-facts-btn" onclick="toggleFunFacts()">
+                        <i class="fas fa-lightbulb me-2"></i>Did You Know?
+                    </button>
+                    <br>
+                    <br>
+                    <br>
+                    <a href="quiz/quiz.html" class="btn btn-primary rounded-pill py-2 px-4">Pre-Test</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    <!-- Navbar & Hero End -->
+        <!-- Navbar & Hero End -->
+
+    <!-- ===== INSERT LEARNING OBJECTIVES HERE ===== -->
+    <!-- Learning Objectives Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s">
+                    <h2 class="mb-4">Least Learned Competency (LLC):</h2>
+                    <div class="learning-objectives" style="background-color: #f8f9fa12; padding: 20px; border-radius: 8px; border-left: 5px solid #00008B;">
+                        <ol style="font-size: 1.1rem; line-height: .7;">
+                            <p>Using models, relate:</p>
+                             <p>The position of the Earth in its orbit to the height of the Sun in the Sky</p>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Learning Objectives End -->
+
+        <!-- Learning Objectives Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3"> Learning Objectives</h6>
+                    <h2 class="mb-4">To Achieve the above competency, students will be able to:</h2>
+                    <div class="learning-objectives" style="background-color: #f8f9fa12; padding: 20px; border-radius: 8px; border-left: 5px solid #00008B;">
+                        <ol style="font-size: 1.1rem; line-height: 1.8;">
+                            <li>Explain the relationship between the sun's height in the sky and the seasons.</li>
+                            <li>Determine the characteristics of Earth's orbit around the sun.</li>
+                            <li>Illustrate Earth and its orbit at different times of the year.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Learning Objectives End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-100 h-100" src="1.1.png" alt="" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 id="intro" class="section-title bg-white text-start text-primary pe-3">Introduction</h6>
+                    <h2 class="mb-4">Welcome to <span class="text-primary">Wonders of the Sky</span></h2>
+                    <p class="mb-4  important" align="justify">Have you ever wondered why the Sun appears
+                        higher in the sky during summer and lower in
+                        winter? This change in the Sun’s position
+                        happens because of two main factors: <b>Earth’s
+                        orbit around the Sun</b> and <b>its tilt on its axis</b>.
+                        These two factors work together to cause
+                        seasonal changes, affecting the length of
+                        daylight and the amount of heat we receive
+                        throughout the year.</p>
+                    <p class="mb-4  important" align="justify">The earth spins around in much the same way as
+                        a top does. The earth spins around an imaginary
+                        line that runs through its center. This line is
+                        called the <b>axis</b>. Every twenty - four hours, the
+                        earth makes one complete spin, or a <b>rotation</b>.
+                        The rotation of the earth causes day and night. It
+                        is also important to remember that there is
+                        another imaginary line that divides the earth
+                        around the middle into two halves- the Northern
+                        hemisphere and the Southern hemisphere. This
+                        line is called the <b>equator</b>. The earth’s axis and
+                        the equator play a huge role in understanding
+                        about the seasons of the planet. Are you now
+                        interested in our lesson?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+<hr>
+
+    <!-- Service Start -->
+    <div id="about" class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+
+                <h1 class="mb-5">Earth’s Orbit Around the Sun</h1>
+            </div>
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid" src="Picture1.png" alt="" style=" width: 650px; height: 250px;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <p class="mb-4 important" align="justify">The earth moves around the sun in a path called an
+                    <b>orbit</b>. The movement of the earth around the sun is
+                    called <b>revolution</b>. The Earth revolves around the sun
+                    at a speed of 108, 000 kilometers per hour. This
+                    means that the planet travels 940 million kilometers
+                    during a single orbit. The earth completes one orbit
+                    every 365 days, 6 hours and 8 minutes (approximately
+                    365 1/4) days or one year. The remaining one-fourth
+                    day is added to the calendar after every four years.
+                    The year with 366 days is called a <b>leap year</b>. This
+                    movement is responsible for the cycle of the seasons.</p>
+                <p class="mb-4 important" align="justify">This is the reason
+                    why we add a leap
+                    day to February every
+                    four years (in most
+                    cases) to account for
+                    the additional 0.25
+                    days in each Earth’s
+                    revolution.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<hr>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid position-absolute w-100 h-100" src="Picture2.png" alt="" style="width: 10px;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <p class="mb-4 important" align="justify">However, Earth’s orbit is not a perfect circle—it
+                    is slightly <b>elliptical (oval-shaped).</b> Despite this,
+                    the difference in distance from the Sun is not
+                    the main reason for the changing seasons.</p>
+                <p class="mb-4 important" align="justify">When the Earth is closest to the Sun, it is said to
+                    be at <b>perihelion</b>. This occurs around January
+                    3rd each year, when the Earth is at a distance of
+                    about 147,098, 074 km. When it is at its farthest
+                    distance from the Sun, the Earth is said to be at
+                    <b>aphelion</b> – which happens around July 4th
+                    where the Earth reaches a distance of about
+                    152,097,701 km.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+
+    <!-- Destination Start -->
+    <div class="container-xxl py-5 destination">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">About</h6>
+                <h1 class="mb-5">Perihelion and Aphelion</h1>
+                <img class="img-fluid align-items-lg-center" src="bg2.png" alt="" style="width: 900px;">
+            </div>
+        </div>
+    </div>
+    <!-- Destination Start -->
+
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-100 h-100" src="img/however.png" alt="" style="width: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <p class="mb-4 important" align="justify">The average distance of the Earth from the Sun is
+                        about 149.6 million km, which is also referred to
+                        as one <b>astronomical unit (AU)</b>.<br><br>
+                        Although it varies, there is a little difference
+                        between the perihelion and aphelion so the
+                        Earth’s distances between the two points differ at
+                        less than 5 million kilometers. This small
+                        difference between the aphelion and perihelion
+                        is not enough to affect the seasons on Earth.
+                    <p class="mb-4 important" align="justify">This proves that seasons are not caused by how
+                        close or far Earth is from the Sun but by Earth's
+                        axial tilt.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+    
+    <section id="about">
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title bg-white text-center text-primary px-3">Video</h6>
+                    <h1 class="mb-5">Earth’s Orbit</h1>
+                </div>
+                <div class="row justify-content-center wow zoomIn" data-wow-delay="0.3s">
+                    <div class="col-lg-8 text-center"> <!-- Added text-center class here -->
+                        <video src="img/yt1z.net - EARTH S ORBIT (720p) (2).mp4" class="img-fluid" style="width: 900px;" controls></video>
+                        <a class="border-bottom" href="https://youtu.be/2uvpRuJNi4A?si=kfX4Lz0dyCYbgaAW">https://youtu.be/2uvpRuJNi4A?si=kfX4Lz0dyCYbgaAW</a>
+                        <div class="mt-3"> <!-- Removed absolute positioning, added margin-top -->
+                            <br>
+                            <br>
+                        <a href="Render/index.html" class="btn btn-primary rounded-pill py-2 px-4" style="width: 100%;"><b>Simulation</b></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <hr>
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h1 class="mb-5">Earth’s Tilt</h1>
+            </div>
+        </div>
+    </div>
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid position-absolute w-100 h-100" src="img/tilt.png" alt="" style="width: 10px;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <p class="mb-4 important" align="justify">The Earth’s axis is tilted at 23.5° from
+                    the vertical. As viewed above the
+                    North Pole, the Earth rotates
+                    counterclockwise which explains why
+                    the Sun appears to rise in the East
+                    and set in the West.<br><br> This tilt <b>always
+                    points in the same direction</b> as
+                    Earth moves around the Sun and
+                    because of this,different parts of the
+                    Earth receive <b>different amounts of
+                    sunlight</b> at different times of the
+                    year. This is why we have <b>seasons</b>
+                    and why the height of the Sun in the
+                    sky changes throughout the year.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+
+    <!-- Package Start -->
+    <div id="seasons" class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Seasons</h6>
+                <h1 class="mb-5">The Seasons</h1>
+            </div>
+            <div class="row g-4 justify-content-center">
+<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="package-item">
+        <div class="overflow-hidden">
+            <img class="img-fluid" src="1.8.gif" alt="Winter Northern Hemisphere">
+        </div>
+        <div class="text-center p-4">
+            <h3 class="mb-0">Winter</h3>
+        </div>
+    </div>
+</div>
+<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+    <div class="package-item">
+        <div class="overflow-hidden">
+            <img class="img-fluid" src="1.9.gif" alt="Summer Southern Hemisphere">
+        </div>
+        <div class="text-center p-4">
+            <h3 class="mb-0">Summer</h3>
+        </div>
+    </div>
+</div>
+<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="package-item">
+        <div class="overflow-hidden">
+            <img class="img-fluid" src="1.12.gif" alt="Spring Southern Hemisphere">
+        </div>
+        <div class="text-center p-4">
+            <h3 class="mb-0">Spring</h3>
+        </div>
+    </div>
+</div>
+<div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="package-item">
+        <div class="overflow-hidden">
+            <img class="img-fluid" src="1.13.gif" alt="Autumn Southern Hemisphere">
+        </div>
+        <div class="text-center p-4">
+            <h3 class="mb-0">Autumn</h3>
+        </div>
+    </div>
+</div>
+            </div>
+            <br>
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <p class="mb-4 important">The orientation of the Earth's axis
+                    remains fixed throughout the
+                    seasons. It points directly toward
+                    Polaris, the North Star. As a result
+                    of this fixed tilt, the Northern
+                    Hemisphere is tilted away from the
+                    Sun in December and towards the
+                    Sun in June. Meanwhile, the tilt of
+                    the Earth is neither towards nor
+                    away from the Sun during March
+                    and September.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+    <!-- Package End -->
+<hr>
+
+<!-- About Start -->
+<div class="container-xxl py-5">
+<div class="container">
+    <div class="row g-5">
+        <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+            <div class="position-relative h-100">
+                <img class="img-fluid position-absolute w-100 h-100" src="img/The.png" alt="" style="height: 400px;">
+            </div>
+        </div>
+        <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="font-size: 1.4rem;>
+            <p class="mb-4" align="justify">The fixed tilt of the Earth as it orbits
+                the Sun results in a change in the
+                observed height of the Sun above
+                the horizon. The Sun appears to
+                cross a higher path above the
+                horizon in the summer and a lower
+                path in the winter.<br><br> This means that
+                the Sun takes longer to cross the sky
+                in the summer and a shorter
+                amount of time in the winter.
+                During spring and fall, it traces an
+                intermediate path.</p>
+        </div>
+    </div>
+</div>
+</div>
+<!-- About End -->
+<div class="dropdown-container">
+    <button class="dropdown-btn" onclick="toggleDropdown()">
+        Learn More!
+        <span class="dropdown-arrow" id="arrow">▼</span>
+    </button>
+    
+    <div class="dropdown-content" id="dropdownContent">
+        <div class="image-grid">
+            <!-- Image 1 -->
+            <div class="image-item">
+                <img src="Picture4.png" alt="Nature Image 1" style="width: 200px;">
+                <div class="image-title"></div>
+                <div class="image-desc" align="justify">The Sun’s height is at the maximum when it is
+                    directly overhead at solar noon. The location
+                    on Earth where this occurs is called the
+                    subsolar point. The subsolar point occurs on
+                    the equator during the spring and fall
+                    equinoxes. On these periods, the subsolar
+                    point is over the equator with a sun angle of
+                    90 degrees at solar noon. All the latitudes
+                    (except the extreme poles) in the Northern
+                    and Southern Hemispheres are illuminated
+                    and receive roughly the same length of
+                    daylight and darkness. At each of these two
+                    equinoxes, the Sun rises due east and sets
+                    due west.</div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="image-item">
+                <img src="Picture4.png" alt="Nature Image 2" style="width: 200px;">
+                <div class="image-title"></div>
+                <div class="image-desc" align="justify">During the summer solstice, the subsolar point
+                    moves to the Tropic of Cancer (23.5° N) as the
+                    Northern half of the Earth is angled towards
+                    the Sun. On this day, the position of the Sun in
+                    the sky at noon is at its highest altitude, and
+                    the position of the Sun at sunrise and sunset is
+                    farthest north. All places above this latitude
+                    have maximum Sun altitudes that are 23.5
+                    degrees higher from the equinox positions.
+                    Places above the Arctic Circle (extreme North
+                    pole) are in 24 hours of daylight. Below the
+                    Tropic of Cancer, the noon angle of the Sun
+                    decreases a degree in height for each degree
+                    of latitude. At the Antarctic Circle, the
+                    maximum Sun’s altitude becomes zero degree
+                    and locations lower than this point are in 24
+                    hours of darkness.</div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="image-item">
+                <img src="Picture4.png" alt="Nature Image 3" style="width: 200px;">
+                <div class="image-title"></div>
+                <div class="image-desc" align="justify">During the winter solstice, the subsolar point
+                    is located at the Tropic of Capricorn (23.5° S)
+                    when the South Pole is tilted 23.5° towards
+                    the Sun. The Sun rises and sets farthest south.
+                    No light reaches above the Arctic circle (66.5
+                    degrees N) and all locations below the
+                    Antarctic Circle (66.5 degrees south latitude)
+                    experience 24 hours of sunlight.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="about">
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Video</h6>
+                <h1 class="mb-5">Equinoxes and Solstices</h1>
+            </div>
+            <div class="row justify-content-center wow zoomIn" data-wow-delay="0.3s">
+                <div class="col-lg-8 text-center"> <!-- Added text-center class here -->
+                    <video src="img/Equinoxes and Solstices.mp4" class="img-fluid" style="width: 900px;" controls></video>
+                    <a class="border-bottom" href="https://youtu.be/a2kLvnlfkTs?si=bBQrvHhOC4NaggFN">https://youtu.be/a2kLvnlfkTs?si=bBQrvHhOC4NaggFN</a>
+                    <br>
+                    <br>
+                    <br>
+                    <div class="mt-3"> <!-- Removed absolute positioning, added margin-top -->
+                        <a href="quiz/post-test/post-test.html" class="btn btn-primary rounded-pill py-2 px-4">Post-Test</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<hr>
+
+<!-- Package Start -->
+<div id="summary" class="container-xxl py-5">
+    <div class="container">
+        <div class="wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-left text-primary px-3">Summary</h6>
+        </div>
+        <br>
+        <div class="wow fadeInUp" align="justify" data-wow-delay="0.1s">
+            <p >Without Earth’s tilt, there would be no seasons. The Sun would
+                always appear in the same position in the sky, and every
+                location on Earth would have nearly the same amount of
+                daylight every day of the year. Some places would always be
+                hot, and others would always be cold. The tilt of the Earth gives
+                us the changing Sun’s height, which controls the seasons,
+                daylight length, and temperature differences throughout the
+                year.</p>
+                <br>
+                <p>Earth’s movement around the Sun and its axial tilt are responsible
+                    for the changing height of the Sun in the sky and the seasons we
+                    experience. When the Sun is higher in the sky, we get longer,
+                    warmer days (summer), and when the Sun is lower, we get
+                    shorter, colder days (winter). This natural cycle of change shapes
+                    life on Earth, influencing everything from weather patterns to the
+                    way plants and animals adapt to seasonal shifts. Understanding
+                    this relationship helps us appreciate the balance of nature and
+                    the forces that drive our planet’s climate.</p>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Package End -->
+
+<!-- Footer Start -->
+<div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">  <!-- Added text-center here -->
+        <div class="copyright">
+            <div class="row">
+                <div class="col-12">  <!-- Full width column -->
+                    &copy; <a class="border-bottom" href="#">2025 BiPSU STED</a>, All Right Reserved.
+                    <span class="d-block d-sm-inline">  <!-- Responsive line break -->
+                    Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+
+
+    <!-- Fun Facts Popup -->
+<!-- Fun Facts Popup -->
+<div id="overlay" class="overlay"></div>
+<div id="funFactsPopup" class="fun-facts-popup">
+    <span class="close-popup">&times;</span>
+    <h3>Did You Know?</h3>
+    <ul>
+        <li>"The Earth moves around the Sun at an average speed of 107,000 km/h!"</li>
+        <li>"The Sun is about 400 times larger than the Moon, but they appear the same size because the Moon is 400 times closer to Earth."</li>
+        <li>"The word 'solstice' comes from the Latin words 'sol' (Sun) and 'sistere' (stationary), because the Sun appears to pause in the sky before changing direction!"</li>
+        <li>"The longest day of the year is called the Summer Solstice!"</li>
+    </ul>
+</div>
+
+</body>
+
+</html>
